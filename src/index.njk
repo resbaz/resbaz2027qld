@@ -71,9 +71,9 @@ layout: base.njk
     <div><p class="overline">{{ v.city }}, {{ v.state }}</p><h2>{{ v.name }}</h2>
     <p class="lead">{{ v.institution }}<br>{{ v.campus }}, building {{ v.building }}</p>
     <a class="btn white" href="{{ v.map }}"><svg aria-hidden="true"><use href="#map"/></svg>Campus map (PDF)</a></div>
-    <div><h3>Getting here</h3><p>Look for <strong>{{ v.building }} in grid {{ v.grid }}</strong> on the campus map. {{ v.landmark }}</p>
+    <div><h3>Getting here</h3><p>Search for <strong>{{ v.building }}</strong> on the <a href="https://www.griffith.edu.au/about-griffith/campuses-facilities/brisbane-south-nathan#map"><strong>interactive campus map</strong></a>. {{ v.landmark }}</p>
     <p>For bus routes and timetables, use the <a href="{{ v.publicTransport }}">Translink journey planner</a>. If you’re driving, check <a href="{{ v.parking }}">Griffith’s parking information</a> before you leave.</p>
-    <p>For help planning step-free access, see the <a href="{{ v.mobility }}">Nathan mobility map (PDF)</a> or <a href="mailto:{{ c.email }}">contact the organisers</a>.</p>
+    <p>For help planning step-free access, see the <a href="{{ v.mobility }}">Nathan mobility map (PDF)</a>.</p>
     <a class="text-link" href="{{ v.directions }}">Find {{ v.building }} on Google Maps</a></div>
   </div>
 </section>

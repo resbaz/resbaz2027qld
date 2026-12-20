@@ -5,7 +5,15 @@
         <p class="overline">{{ c.fullName }}</p>
         <h1>{{ c.name }}<br><span>{{ event.year }}<svg aria-hidden="true" viewBox="0 0 74 73"><path d="M5 43 14 6M24 53 54 23M35 70 69 65" stroke="currentColor" fill="none" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
         <p class="tagline">{{ c.tagline }}</p>
-        <div class="actions"><a class="btn" href="{% if event.slots.length %}{{ '/schedule/' | url }}{% else %}#program{% endif %}">Explore the program</a><a class="btn line" id="save" href="{{ ('/' + event.ics) | url }}" download><svg aria-hidden="true"><use href="#add"/></svg>Add to calendar</a></div>
+        <div class="actions">
+          <div class="program-actions">
+            <a class="btn" href="{% if event.slots.length %}{{ '/schedule/' | url }}{% else %}#program{% endif %}">Explore the program</a>
+            {% if c.involve %}
+              <a class="btn" href="{{ c.involve }}" target="_blank" rel="noopener" aria-label="Get involved (opens in a new tab)">Get involved</a>
+            {% endif %}
+          </div>
+          <a class="btn line" id="save" href="{{ ('/' + event.ics) | url }}" download><svg aria-hidden="true"><use href="#add"/></svg>Add to calendar</a>
+        </div>
       </div>
     </div>
   </div>

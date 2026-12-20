@@ -1,7 +1,7 @@
 # Edit here. Local changes trigger a rebuild, including changes to this file.
 name: ResBaz QLD
 fullName: Research Bazaar Queensland
-tagline: Testing Queensland’s hands-on conference for digital research skills.
+tagline: Queensland’s hands-on conference for digital research skills.
 start: "2027-06-22"
 end: "2027-06-24"   # Inclusive. Schedule times are local to Brisbane.
 email: resbaz@qcif.edu.au
@@ -18,8 +18,8 @@ venue:
   state: Queensland
   grid: K4
   landmark: The centre has a distinctive overhanging roof and an external staircase at one end.
-  map: https://www.griffith.edu.au/__data/assets/pdf_file/0038/1259993/26MAP_GEN_NAT_2.pdf
-  mobility: https://www.griffith.edu.au/__data/assets/pdf_file/0029/1292537/NAT_MOBILITY_PLAN_25052020.pdf
+  map: https://www.griffith.edu.au/about-griffith/campuses-facilities/brisbane-south-nathan#map
+  mobility: https://www.griffith.edu.au/__data/assets/pdf_file/0029/1292537/26MAP_ACC_NAT_4.pdf
   publicTransport: https://jp.translink.com.au/plan-your-journey/journey-planner
   parking: https://student.griffith.edu.au/uni-life/travel/parking-on-campus
   directions: https://www.google.com/maps/search/?api=1&query=Sir+Samuel+Griffith+Centre+N78+Griffith+University+Nathan+QLD

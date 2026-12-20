@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+<section class="directory">
+  <div class="tint">
+    <div class="wrap directory-head">
+      <a class="overline" href="{{ '/' | url }}">{{ event.name }}</a>
+      <h1>{{ title }}</h1>
+      <p>{{ event.dates }} · {{ event.venue.name }} · {{ event.venue.city }}</p>
+      <div class="subnav" role="navigation" aria-label="Conference program">
+      {% if event.slots.length %}<a href="{{ '/schedule/' | url }}"{% if section == 'schedule' %} aria-current="page"{% endif %}>Schedule</a>{% endif %}
+      {% if event.sessions.length %}<a href="{{ '/sessions/' | url }}"{% if section == 'sessions' %} aria-current="page"{% endif %}>Sessions</a>{% endif %}
+      {% if event.speakers.length %}<a href="{{ '/speakers/' | url }}"{% if section == 'speakers' %} aria-current="page"{% endif %}>Speakers</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="wrap directory-body">
+    {{ content | safe }}
+  </div>
+</section>

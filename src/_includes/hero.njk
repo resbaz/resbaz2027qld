@@ -1,0 +1,18 @@
+  <div class="hero">
+    <img class="scene" src="{{ '/assets/nathan.webp' | url }}" width="1536" height="1024" alt="Illustration of delegates arriving at the {{ v.name }} among flowering gums at Nathan." fetchpriority="high">
+    <div class="wrap">
+      <div class="intro">
+        <p class="overline">{{ c.fullName }}</p>
+        <h1>{{ c.name }}<br><span>{{ event.year }}<svg aria-hidden="true" viewBox="0 0 74 73"><path d="M5 43 14 6M24 53 54 23M35 70 69 65" stroke="currentColor" fill="none" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+        <p class="tagline">{{ c.tagline }}</p>
+        <div class="actions"><a class="btn" href="{% if event.slots.length %}{{ '/schedule/' | url }}{% else %}#program{% endif %}">Explore the program</a><a class="btn line" id="save" href="{{ ('/' + event.ics) | url }}" download><svg aria-hidden="true"><use href="#add"/></svg>Add to calendar</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="wrap facts-inner">
+      <div><span class="bubble"><svg aria-hidden="true"><use href="#cal"/></svg></span><div><strong>{{ event.dates }}</strong>{{ event.weekdays }}</div></div>
+      <a href="#venue"><span class="bubble"><svg aria-hidden="true"><use href="#pin"/></svg></span><div><strong>{{ v.name }}</strong>{{ v.institution }}, {{ v.campus }}</div></a>
+      <a href="{{ c.registration.url or '#registration' }}"><span class="bubble"><svg aria-hidden="true"><use href="#ticket"/></svg></span><div><strong>Registration</strong>{{ c.registration.status }}</div></a>
+    </div>
+  </div>

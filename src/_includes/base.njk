@@ -1,0 +1,61 @@
+{% set c = event.config %}
+{% set v = event.venue %}
+{% set a = event.archive %}
+{% set root = '/' | url %}
+{% set home = '' if not section else root %}
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} • {% endif %}{{ event.name }} • {{ c.fullName }}</title>
+<meta name="description" content="{{ c.tagline }} {{ event.dates }} at {{ event.where }}.">
+{% include "search-branding.njk" %}
+<link rel="preload" href="{{ '/assets/dm.ttf' | url }}" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/site.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/program.css' | url }}">
+<script src="{{ '/assets/site.js' | url }}" defer></script>
+</head>
+<body id="top">
+{% include "icons.njk" %}
+<a class="skip" href="#main">Skip to content</a>
+{% if event.mode != 'public' %}<aside class="notice" data-preview>{{ 'Fictional sample program' if event.mode == 'demo' else 'Local preview including unreleased sections' }} · {{ event.name }}</aside>{% endif %}
+<header>
+  <div class="wrap bar">
+    <a href="{{ home }}#top" class="brand"><img width="2048" height="978" src="{{ '/assets/logo.webp' | url }}" alt="ResBaz Research Bazaar home"></a>
+    <nav aria-label="Main" id="nav">
+      <a href="{{ home }}#about">About</a>
+      <a href="{{ home }}#program"{% if section == 'sessions' or section == 'schedule' %} aria-current="location"{% endif %}>Program</a>
+      <a href="{{ home }}#speakers"{% if section == 'speakers' %} aria-current="location"{% endif %}>Speakers</a>
+      <a href="{{ home }}#venue">Venue</a>
+      <a href="{{ home }}#faq">FAQs</a>
+      <a href="{{ home }}#sponsors">Sponsors</a>
+      <a href="{{ home }}#contact">Contact</a>
+    </nav>
+    <a class="btn updates" href="{{ c.linkedin }}" target="_blank" rel="noopener" aria-label="Get updates on LinkedIn (opens in a new tab)"><svg aria-hidden="true"><use href="#in"/></svg>Get updates</a>
+    <button class="toggle" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer id="contact" class="tint">
+  <div class="wrap">
+    <div class="contact"><a href="{{ home }}#top"><img src="{{ '/assets/logo.webp' | url }}" alt="ResBaz Research Bazaar home" width="158"></a><div><h3>Contact the organisers</h3><a href="mailto:{{ c.email }}">{{ c.email }}</a></div><a class="btn" href="{{ c.linkedin }}"><svg aria-hidden="true"><use href="#in"/></svg>Follow on LinkedIn</a></div>
+    <div class="credit"><span>© {{ event.year }} {{ c.fullName }}</span><a href="{{ a.url }}">{{ a.year }} conference archive</a>
+    {% if c.conduct %}<a href="{{ c.conduct }}">Code of conduct</a>{% else %}<a href="{{ a.conduct }}">{{ a.year }} code of conduct</a>{% endif %}<a href="#top">Back to top</a></div>
+  </div>
+</footer>
+{% if not section %}
+<dialog id="calendar" aria-labelledby="cal-title">
+  <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></form>
+  <h2 id="cal-title">Add to calendar</h2>
+  <p>{{ event.name }}<br>{{ event.dates }} · {{ v.campus }}, {{ v.city }}</p>
+  <p>Save the conference dates as an all-day event.</p>
+  <a class="btn" download href="{{ ('/' + event.ics) | url }}">Download calendar file (.ics)</a>
+  <a class="btn line" href="{{ event.google }}" target="_blank" rel="noopener">Open Google Calendar</a>
+  {% if event.slots.length %}<a class="btn line" download href="{{ '/program.ics' | url }}">Download all sessions (.ics)</a>{% endif %}
+</dialog>
+{% endif %}
+</body>
+</html>

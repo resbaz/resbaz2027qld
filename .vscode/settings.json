@@ -1,0 +1,14 @@
+{
+  "files.exclude": { "**/node_modules": true, "_site": true, "_demo": true, "_preview": true },
+  "yaml.schemas": {
+    "./schemas/config.json": ["_config.yml"],
+    "./schemas/home.json": ["_data/home.yml"],
+    "./schemas/faq.json": ["_data/faq.yml"],
+    "./schemas/archive.json": ["_data/archive.yml"],
+    "./schemas/sessions.json": ["_data/sessions.yml", "examples/program/sessions.yml"],
+    "./schemas/speakers.json": ["_data/speakers.yml", "examples/program/speakers.yml"],
+    "./schemas/schedule.json": ["_data/schedule.yml", "examples/program/schedule.yml"],
+    "./schemas/sponsors.json": ["_data/sponsors.yml", "examples/program/sponsors.yml"]
+  },
+  "[yaml]": {"editor.tabSize": 2, "editor.insertSpaces": true}
+}

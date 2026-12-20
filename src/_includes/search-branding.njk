@@ -1,0 +1,18 @@
+{# Set siteRoot only for a dedicated HTTPS hostname, e.g. "https://qld.example.org/".
+   Leave it empty when this site is served from a GitHub Pages project path. #}
+{% set siteRoot = "" %}
+<link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/favicon.png' | url }}">
+{% if siteRoot and root == '/' %}
+<meta property="og:site_name" content="{{ c.fullName }}">
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ c.fullName | dump | replace('<', '\\u003c') | safe }},
+  "alternateName": {{ c.name | dump | replace('<', '\\u003c') | safe }},
+  "url": {{ siteRoot | dump | replace('<', '\\u003c') | safe }}
+}
+</script>
+{% endif %}
+{% endif %}

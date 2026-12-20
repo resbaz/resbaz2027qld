@@ -1,0 +1,12 @@
+<form id="filters" role="search" hidden>
+  <label>Search {{ section }}<input type="search" name="query" autocomplete="off" placeholder="Search by keyword"></label>
+  {% if section == 'schedule' %}
+    <label>Day<select name="date"><option value="">All days</option>{% for day in event.days %}<option value="{{ day.date }}">{{ day.label }}</option>{% endfor %}</select></label>
+    <label>Room<select name="room"><option value="">All rooms</option>{% for room in event.rooms %}<option>{{ room }}</option>{% endfor %}</select></label>
+  {% endif %}
+  {% if section == 'sessions' %}
+    <label>Session type<select name="type"><option value="">All types</option>{% for type in event.types %}<option>{{ type }}</option>{% endfor %}</select></label>
+  {% endif %}
+  <button class="btn line" type="reset">Clear</button>
+</form>
+<p role="status" id="count"></p>

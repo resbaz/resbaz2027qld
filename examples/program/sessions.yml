@@ -1,0 +1,35 @@
+- id: open-science
+  title: A second life for research data
+  type: Keynote
+  speakers: [alex-lee]
+  description: What makes a dataset useful to someone opening it for the first time?
+- id: python
+  title: Your first analysis in Python
+  type: Workshop
+  level: Beginner
+  speakers: [sam-taylor]
+  description: >-
+    Load a CSV file, check for missing values and plot your first results.
+    Each offering covers the same material.
+  preparation: Bring a laptop with Python installed.
+  resources:
+    - label: Python documentation
+      url: https://docs.python.org/3/
+- id: figures
+  title: Better figures for papers
+  type: Workshop
+  level: Intermediate
+  speakers: [casey-chen, alex-lee]
+  description: Compare two ways of visualising the same research question.
+- id: lunch
+  title: Lunch
+  type: Break
+- id: reproducibility
+  title: Who can reproduce your analysis?
+  type: Panel
+  speakers: [alex-lee, sam-taylor, casey-chen]
+  description: Bring a tricky handover question to this open discussion.
+- id: questions
+  title: Research software clinic
+  type: Drop-in
+  description: Bring a research coding problem to discuss with a colleague.

@@ -1,0 +1,14 @@
+# Example rooms only. Parallel sessions can start or finish at different times.
+rooms:
+  hall: Example auditorium
+  lab: Example computer lab
+  studio: Example studio
+  foyer: Example foyer
+slots:
+  - { date: "2027-06-22", start: "09:00", end: "09:45", room: hall, session: open-science }
+  - { date: "2027-06-22", start: "10:00", end: "11:30", room: lab, session: python }
+  - { date: "2027-06-22", start: "10:00", end: "11:00", room: studio, session: figures }
+  - { date: "2027-06-22", start: "12:00", end: "13:00", room: foyer, session: lunch }
+  - { date: "2027-06-23", start: "09:30", end: "11:00", room: lab, session: python }
+  - { date: "2027-06-23", start: "12:00", end: "13:00", room: foyer, session: lunch }
+  - { date: "2027-06-24", start: "10:00", end: "11:00", room: hall, session: reproducibility }

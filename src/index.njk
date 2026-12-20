@@ -1,0 +1,106 @@
+---
+layout: base.njk
+---
+{% set c = event.config %}
+{% set v = event.venue %}
+{% set a = event.archive %}
+{% set h = event.home %}
+{% include "hero.njk" %}
+<section class="wrap section split" id="about">
+  <div><p class="overline">About the conference</p><h2>{{ h.aboutTitle }}</h2></div>
+  <div>{% for paragraph in h.about %}<p{% if loop.first %} class="lead"{% endif %}>{{ paragraph }}</p>{% endfor %}</div>
+</section>
+<section class="tint" id="program">
+  <div class="wrap section split">
+    <div>
+      <p class="overline">{{ event.dates }}</p><h2>{{ h.programTitle }}</h2>
+      {% if event.sessions.length %}
+      <p>{{ h.programLive }}</p>
+      <div class="choices">
+        {% if event.days.length %}<a class="btn" href="{{ '/schedule/' | url }}">View schedule</a>{% endif %}
+        <a class="btn line" href="{{ '/sessions/' | url }}">All sessions</a>
+      </div>
+      {% else %}
+      <p>{{ h.programIntro }}</p>
+      {% if c.involve %}<a class="btn" href="{{ c.involve }}" target="_blank" rel="noopener">Get involved</a>{% endif %}
+      {% endif %}
+    </div>
+    <div>
+    {% if event.days.length %}
+      <h3>Plan your visit</h3><p>All times are local to {{ v.city }} (AEST).</p>
+      <div class="folds">
+      {% for day in event.days %}
+        <a class="day-link" href="{{ '/schedule/' | url }}#day-{{ day.date }}">{{ day.label }} <small>{{ day.slots.length }} {% if day.slots.length == 1 %}booking{% else %}bookings{% endif %}</small></a>
+      {% endfor %}
+      </div>
+      <a class="text-link" download href="{{ '/program.ics' | url }}">Download the full program (.ics)</a>
+    {% elif event.sessions.length %}
+      <h3>Program highlights</h3><p>Room details and times will follow.</p>
+      {% for s in event.sessions %}{% if loop.index <= 4 %}<a class="day-link" href="{{ '/sessions/' | url }}#session-{{ s.id }}">{{ s.title }}</a>{% endif %}{% endfor %}
+    {% else %}
+      <h3>Inside the {{ a.year }} workshops</h3>
+      <p>Explore a few examples from the {{ a.year }} program.</p>
+      <div class="folds">{% for w in a.workshops %}<details><summary>{{ w.title }}</summary><p>{{ w.text }}</p></details>{% endfor %}</div>
+      <a href="{{ a.schedule }}" class="text-link">View the full {{ a.year }} schedule</a>
+    {% endif %}
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="speakers">
+  {% if event.speakers.length %}
+    <p class="overline">Conference speakers</p><h2>{{ event.year }} speakers</h2><p>{{ h.speakerIntro }}</p>
+    <div class="lineup">
+    {% for p in event.featured %}
+      <figure><a class="portrait" href="{{ '/speakers/' | url }}#speaker-{{ p.id }}">
+        {% if p.photo %}<img src="{{ p.photo | asset | url }}" alt="" loading="lazy">{% else %}<span class="initial" aria-hidden="true">{{ p.initials }}</span>{% endif %}
+        <strong>{{ p.name }}</strong></a><figcaption>{{ p.affiliation }}</figcaption></figure>
+    {% endfor %}
+    </div>
+    <a class="text-link" href="{{ '/speakers/' | url }}">All {{ event.year }} speakers</a>
+  {% else %}
+    <p class="overline">Past speakers</p><h2>{{ a.year }} keynote highlights</h2>
+    <p>We’ll announce the {{ event.year }} speakers here. In the meantime, meet four of our {{ a.year }} keynote speakers.</p>
+    <div class="lineup">
+      {% for p in a.keynotes %}<figure><img src="{{ p.photo | asset | url }}" alt="" loading="lazy"><figcaption><strong>{{ p.name }}</strong>{{ p.topic }}</figcaption></figure>{% endfor %}
+    </div>
+    <a class="text-link" href="{{ a.speakers }}">All {{ a.year }} speakers</a>
+  {% endif %}
+</section>
+<section class="dark" id="venue">
+  <div class="wrap section split">
+    <div><p class="overline">{{ v.city }}, {{ v.state }}</p><h2>{{ v.name }}</h2>
+    <p class="lead">{{ v.institution }}<br>{{ v.campus }}, building {{ v.building }}</p>
+    <a class="btn white" href="{{ v.map }}"><svg aria-hidden="true"><use href="#map"/></svg>Campus map (PDF)</a></div>
+    <div><h3>Getting here</h3><p>Look for <strong>{{ v.building }} in grid {{ v.grid }}</strong> on the campus map. {{ v.landmark }}</p>
+    <p>For bus routes and timetables, use the <a href="{{ v.publicTransport }}">Translink journey planner</a>. If you’re driving, check <a href="{{ v.parking }}">Griffith’s parking information</a> before you leave.</p>
+    <p>For help planning step-free access, see the <a href="{{ v.mobility }}">Nathan mobility map (PDF)</a> or <a href="mailto:{{ c.email }}">contact the organisers</a>.</p>
+    <a class="text-link" href="{{ v.directions }}">Find {{ v.building }} on Google Maps</a></div>
+  </div>
+</section>
+<section class="wrap section split" id="faq">
+  <div><p class="overline">Attending ResBaz</p><h2>Frequently asked questions</h2></div>
+  <div class="folds">
+    <details id="registration"><summary>How do I register and what will it cost?</summary><p>{{ c.registration.answer }}
+      {% if c.registration.url %}<a href="{{ c.registration.url }}">Register for {{ event.name }}</a>{% else %}Follow <a href="{{ c.linkedin }}">{{ c.name }} on LinkedIn</a> for updates.{% endif %}</p></details>
+    {% for q in event.questions %}<details><summary>{{ q.question }}</summary><p>{{ q.answer }}{% if q.url %} <a href="{{ q.url }}">{{ q.label }}</a>{% endif %}</p></details>{% endfor %}
+  </div>
+</section>
+<section id="sponsors" class="wrap section">
+  <p class="overline">Sponsorship</p>
+  {% if event.tiers.length %}
+    <h2>Our {{ event.year }} sponsors</h2><p>{{ h.sponsorIntro }}</p>
+    {% for group in event.tiers %}
+      {% if group.tier %}<h3 class="tier">{{ group.tier }}</h3>{% endif %}
+      <ul class="logos current">
+      {% for s in group.members %}
+        <li>{% if s.url %}<a href="{{ s.url }}">{% endif %}{% if s.logo %}<img src="{{ s.logo | asset | url }}" alt="{{ s.name }}" loading="lazy">{% else %}<strong>{{ s.name }}</strong>{% endif %}{% if s.url %}</a>{% endif %}</li>
+      {% endfor %}
+      </ul>
+    {% endfor %}
+  {% else %}
+    <h2>Our {{ a.year }} sponsors</h2>
+    <p>Thank you to the organisations that supported {{ c.name }} in {{ a.year }}. We’ll announce our {{ event.year }} sponsors here.</p>
+    <ul class="logos" aria-label="{{ a.year }} sponsors">{% for s in a.sponsors %}<li><img src="{{ s.logo | asset | url }}" alt="{{ s.name }}" loading="lazy"></li>{% endfor %}</ul>
+  {% endif %}
+  <a class="btn line" href="mailto:{{ c.email }}?subject=ResBaz%20QLD%20{{ event.year }}%20sponsorship">Enquire about {{ event.year }} sponsorship</a>
+</section>

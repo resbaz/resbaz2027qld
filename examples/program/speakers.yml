@@ -1,0 +1,21 @@
+# All examples are fictional.
+- id: alex-lee
+  name: Dr Alex Lee
+  affiliation: Example University
+  role: Research data specialist
+  pronouns: they/them
+  featured: true
+  bio: >-
+    Alex works with research teams to make data easier to reuse. Their workshops
+    focus on small changes that make a project easier to hand over.
+  url: https://example.org/
+- id: sam-taylor
+  name: Sam Taylor
+  affiliation: Example Research Centre
+  role: Research software engineer
+  featured: true
+  bio: Sam teaches scientific programming and version control.
+- id: casey-chen
+  name: Casey Chen
+  affiliation: Example Library
+  bio: Casey helps researchers turn complex evidence into clear figures.

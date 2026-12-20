@@ -1,0 +1,32 @@
+---
+layout: directory.njk
+title: Sessions
+section: sessions
+---
+{% if event.sessions.length %}
+  {% include "filters.njk" %}
+  {% for talk in event.sessions %}
+  <article class="entry" id="session-{{ talk.id }}" data-result data-type="{{ talk.type }}">
+    <div>
+      <p class="meta">{{ talk.type }}{% if talk.level %} · {{ talk.level }}{% endif %}</p>
+      <h2><a href="#session-{{ talk.id }}">{{ talk.title }}</a></h2>
+      {% include "people.njk" %}
+      {% if talk.description %}<p class="copy">{{ talk.description }}</p>{% endif %}
+      {% if talk.preparation %}<p class="copy"><strong>Before the session</strong><br>{{ talk.preparation }}</p>{% endif %}
+      {% for resource in talk.resources %}
+        <a class="resource" href="{% if resource.url | external %}{{ resource.url }}{% else %}{{ resource.url | asset | url }}{% endif %}">{{ resource.label }}</a>
+      {% endfor %}
+    </div>
+    <div class="bookings">
+      {% for item in talk.bookings %}
+      <a href="{{ '/schedule/' | url }}#slot-{{ item.date }}-{{ item.start | replace(':','') }}-{{ item.room }}">
+        <strong>{{ item.label }}</strong>{{ item.start }} – {{ item.end }} AEST<br>{{ item.roomName }}
+      </a>
+      {% else %}<p>Time and room to be announced</p>{% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+{% else %}
+  <p class="lead">Session details will be announced here.</p>
+  <a class="text-link" href="{{ '/' | url }}#program">Conference program</a>
+{% endif %}

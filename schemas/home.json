@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "aboutTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "about": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "programTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "programIntro": {
+      "type": "string",
+      "minLength": 1
+    },
+    "programLive": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speakerIntro": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sponsorIntro": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "aboutTitle",
+    "about",
+    "programTitle",
+    "programIntro",
+    "programLive",
+    "speakerIntro",
+    "sponsorIntro"
+  ],
+  "additionalProperties": false
+}

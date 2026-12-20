@@ -1,23 +1,11 @@
-### General ###
-*.lock
-
-### Jekyll ###
+node_modules/
 _site/
-
-### Sass ###
-.sass-cache
-
-### Google API automation secrets ###
-automation/gsheets_api/.*
-automation/gsheets_api/raw*
-automation/gsheets_api/*token*
-
-### Windows ###
-# Windows image file caches
-Thumbs.db
-ehthumbs.db
-# ignore Mac .DS_Store file#
+_demo/
+_preview/
+.cache/
+.env
+.env.*
+*.log
 .DS_Store
-
-# ignore naggy font file
-fonts/desktop.ini
+Thumbs.db
+desktop.ini

@@ -1,0 +1,1 @@
+{% if talk.people.length %}<p class="people">{% for p in talk.people %}<a href="{{ '/speakers/' | url }}#speaker-{{ p.id }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}

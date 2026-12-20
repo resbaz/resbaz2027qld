@@ -1,0 +1,92 @@
+/* The homepage keeps the original design. Loaded after site.css. */
+[hidden]{display:none!important}
+.notice{font-weight:700;text-align:center;padding:10px 5%;background:var(--deep);color:white;font-size:1rem}
+.choices,.tools,.subnav,#filters{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.choices{margin-top:28px}
+.day-link{padding:18px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-weight:700;text-decoration:none}
+.day-link:hover{text-decoration:underline}
+.day-link small{font-size:.95rem;color:var(--muted);font-weight:500}
+.initial{display:grid;place-items:center;background:var(--deep);color:white;aspect-ratio:1;border-radius:10px;font-size:clamp(2rem,4vw,4.2rem);font-weight:700}
+.portrait{display:block;text-decoration:none;color:var(--ink)}
+.portrait strong{display:block;margin-top:16px;font-size:1.24rem}
+.portrait:hover strong,.entry h2 a:hover,.slot h3 a:hover{color:var(--red);text-decoration:underline}
+.portrait+figcaption{margin-top:4px}
+.tier{font-size:1.25rem;margin-top:36px}
+.logos.current{flex-wrap:wrap;justify-content:flex-start;gap:32px;margin-block:24px 40px}
+.logos.current li{min-width:145px;flex:0 1 auto;overflow-wrap:anywhere}
+.directory-head{padding-top:clamp(36px,4.4vw,75px)}
+.directory-head .overline{text-decoration:none}
+.directory-head h1{font-size:clamp(3rem,5.5vw,5.6rem);white-space:normal}
+.directory-head h1+p{margin-top:18px;font-size:clamp(1rem,1.55vw,1.24rem)}
+.subnav{gap:32px;margin-top:24px}
+.subnav a{text-decoration:none;color:var(--ink);font-weight:700;padding:12px 0;font-size:1.1rem;border-bottom:4px solid transparent}
+.subnav a:hover,.subnav [aria-current]{color:var(--red);border-color:currentColor}
+.directory-body{padding:40px 0 86px;min-height:50vh;overflow-wrap:anywhere}
+.directory-body :target{background:#fff8e8;box-shadow:0 0 0 10px #fff8e8}
+.tools{margin-bottom:26px;gap:20px;font-size:1rem}
+.tools p{margin-right:auto}
+.tools a,.print{font-weight:650;font-size:1rem;color:var(--red);text-decoration:underline;text-underline-offset:.2em;padding:0}
+#filters{align-items:end;gap:14px}
+#filters label{display:grid;gap:7px;font-size:.94rem;font-weight:650;flex:1;min-width:180px}
+#filters label:first-child{flex:1.45}
+#filters input,#filters select,#filters button{min-height:48px;border-radius:7px;max-width:100%;min-width:0}
+#filters input,#filters select{font:inherit;font-size:1rem;font-weight:450;border:1px solid #a9afae;padding:0 14px;color:var(--ink);background:white;width:100%}
+#filters select{appearance:none;padding-right:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='18' height='18'%3E%3Cpath d='M4 7l6 6 6-6' stroke='%23232729' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 12px center no-repeat}
+#filters button{padding-block:9px}
+#count{font-size:1rem;margin:14px 0 20px}
+.day h2,.entry h2{font-size:clamp(1.6rem,2.35vw,2.1rem);line-height:1.14;letter-spacing:-.03em}
+.day h2{padding:40px 0 20px;color:var(--deep)}
+.slot,.entry{display:grid;gap:3%;padding:30px 0;border-top:1px solid var(--border)}
+.slot{grid-template-columns:17% minmax(0,1fr) 23%}
+.slot h3{font-size:1.36rem;margin-top:5px}
+.meta{color:var(--red);font-size:.94rem;font-weight:720}
+.when{font-weight:720;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.room{display:flex;gap:6px;font-weight:550;font-size:1rem}
+.room svg{color:var(--red);margin-top:2px}
+.entry{grid-template-columns:minmax(0,1fr) 28%;gap:7%;padding:40px 0}
+.entry h2 a,.slot h3 a{color:var(--ink);text-decoration:none}
+.entry h2{margin:.25em 0}
+.entry p,.slot p{margin:0}
+.entry p.copy{margin-top:16px;white-space:pre-line;max-width:65ch}
+.people,.byline{font-weight:560;font-size:1.04rem}
+.slot .people{margin-top:6px}
+.resource{display:inline-block;margin:15px 18px 0 0;font-weight:650}
+.bookings{font-size:1rem}
+.bookings h3{font-size:1.1rem}
+.bookings a{display:block;line-height:1.55;margin:10px 0;color:var(--deep);font-weight:550}
+.bookings strong{display:block;color:var(--red)}
+.bio{grid-template-columns:14% minmax(0,1fr) 23%;gap:4%}
+.bio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.bio .initial{font-size:clamp(1.75rem,3vw,3.1rem)}
+@media(max-width:880px){
+ .slot,.entry{gap:16px}
+ .slot{grid-template-columns:145px minmax(0,1fr)}
+ .room{grid-column:2}
+ .bio{grid-template-columns:104px minmax(0,1fr)}
+ .bio .bookings{grid-column:2}
+}
+@media(max-width:680px){
+ .directory-body{padding-block:28px 48px}
+ .subnav{gap:20px}
+ .subnav a{font-size:1rem}
+ .slot,.entry,.bio{grid-template-columns:minmax(0,1fr);padding-block:24px}
+ .room,.bio .bookings{grid-column:auto}
+ .bio>div:first-child{width:90px}
+ .tools{gap:14px}
+ .tools p{flex-basis:100%}
+ #filters label{flex-basis:100%}
+ .bookings:empty{display:none}
+ .slot .when{color:var(--deep)}
+ .logos.current li{width:100%}
+}
+@media print{
+ header,footer,.skip,.subnav,#filters,.tools button,.tools a,#count,.directory-head .overline{display:none!important}
+ .section,.directory-body,.directory-head{padding-block:8pt}
+ .wrap{width:100%}
+ .directory h1{font-size:25pt}
+ .day h2{font-size:17pt;padding:15pt 0 8pt;break-after:avoid}
+ .slot,.entry{break-inside:avoid;padding:9pt 0}
+ .slot{grid-template-columns:20% 53% 23%;gap:2%}
+ .slot h3,.slot p,.slot a,.when,.room,.meta{color:black;font-size:10pt;text-decoration:none}
+ .slot .room{grid-column:3}
+}

@@ -1,0 +1,5 @@
+- name: Example Research Foundation
+  tier: Gold
+  url: https://example.org/
+- name: Example Library
+  tier: Community partner

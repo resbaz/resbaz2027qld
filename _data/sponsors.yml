@@ -1,0 +1,6 @@
+# Replace [] with a list of confirmed sponsors. Logos are relative to src/assets/.
+# - name: Example organisation
+#   tier: Gold
+#   logo: sponsors/example.webp
+#   url: https://example.org/
+[]

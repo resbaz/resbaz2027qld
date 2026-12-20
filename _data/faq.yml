@@ -1,0 +1,24 @@
+# Registration is the first question and is managed in _config.yml.
+# Optional link values are contact, involvement or an https:// address.
+- question: Who can attend?
+  answer: >-
+    Researchers from every discipline and career stage are welcome, including research students
+    and early career researchers. The conference is also for librarians, research software
+    engineers and other staff who support research.
+- question: Do I need coding experience?
+  answer: >-
+    You can attend without prior coding experience. Check the session descriptions when the
+    program is released to find workshops that match your skills.
+- question: What should I bring?
+  answer: >-
+    Bring your laptop, charger and a research question you’d like to work on.
+    Check the program for any software you’ll need to install before a workshop.
+- question: Can I present or volunteer?
+  answer: >-
+    You can suggest a topic, offer a talk, help with a workshop or run a stall.
+    If you have a specific presentation in mind, also complete the proposal form linked in question 5.
+  link: involvement
+  label: Get Involved form
+- question: How can I discuss access or dietary needs?
+  answer: Contact the organisers to discuss your needs before the conference.
+  link: contact

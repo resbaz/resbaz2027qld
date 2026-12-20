@@ -1,0 +1,32 @@
+---
+layout: directory.njk
+title: Schedule
+section: schedule
+---
+{% if event.days.length %}
+  <div class="tools"><p>All times are local to Brisbane (AEST).</p>
+    <a download href="{{ '/program.ics' | url }}">Download all sessions (.ics)</a>
+    <button class="print" hidden>Print schedule</button>
+  </div>
+  {% include "filters.njk" %}
+  {% for day in event.days %}
+  <section class="day" id="day-{{ day.date }}">
+    <h2>{{ day.label }}</h2>
+    {% for item in day.slots %}
+    {% set talk = item.talk %}
+    <article class="slot" id="slot-{{ item.date }}-{{ item.start | replace(':','') }}-{{ item.room }}" data-result data-date="{{ item.date }}" data-room="{{ item.roomName }}">
+      <div class="when"><time>{{ item.start }}</time> – <time>{{ item.end }}</time></div>
+      <div>
+        <p class="meta">{{ talk.type }}{% if talk.level %} · {{ talk.level }}{% endif %}</p>
+        <h3><a href="{{ '/sessions/' | url }}#session-{{ talk.id }}">{{ talk.title }}</a></h3>
+        {% include "people.njk" %}
+      </div>
+      <p class="room"><svg aria-hidden="true"><use href="#pin"/></svg>{{ item.roomName }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+{% else %}
+  <p class="lead">The schedule will be published here once rooms and times are confirmed.</p>
+  <a class="text-link" href="{{ '/' | url }}#program">Conference program</a>
+{% endif %}

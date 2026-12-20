@@ -1,0 +1,28 @@
+{
+  "name": "resbaz-qld-2027",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Research Bazaar Queensland conference website, Griffith University, Nathan",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "start": "npm run dev",
+    "demo": "eleventy --serve --port=8081",
+    "validate": "node scripts/validate.mjs",
+    "schemas": "node scripts/schemas.mjs",
+    "test": "node --test",
+    "build": "node scripts/clean.mjs && eleventy && node scripts/check-site.mjs",
+    "check": "npm run validate && npm test && npm run build",
+    "preview": "eleventy --serve --port=8082",
+    "check:pages": "node scripts/check-pages.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "parse5": "8.1.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

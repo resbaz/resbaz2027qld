@@ -1,0 +1,39 @@
+# Historical material. Never included in the 2027 program, directory or calendar.
+year: 2026
+url: https://resbaz.github.io/resbaz2026qld/
+conduct: https://resbaz.github.io/resbaz2026qld/cod/
+schedule: https://resbaz.github.io/resbaz2026qld/schedule/
+speakers: https://resbaz.github.io/resbaz2026qld/speakers/
+workshops:
+  - title: Programming with Python and R
+    text: Software Carpentry workshops introduced programming and plotting in Python and showed how to make scientific analyses reproducible in R.
+  - title: Data visualisation and mapping
+    text: Participants explored how to turn messy data into a map, choose a plot that suits a research question and design figures for publication.
+  - title: AI and literature reviews
+    text: Workshops examined where AI can help with literature reviews and how automation can speed up a systematic review.
+  - title: Qualitative research and text analysis
+    text: Sessions covered thematic analysis in Obsidian, working with interview transcripts and using code to analyse large collections of text.
+keynotes:
+  - name: Prof. Michael Milford
+    topic: Giving and taking advice in academia
+    photo: 2026/michael_milford.webp
+  - name: Celise Gibson
+    topic: Rethinking research from Indigenous standpoints
+    photo: 2026/celise_gibson.webp
+  - name: Natasha Kitano
+    topic: Working well with your research supervisor
+    photo: 2026/natasha_kitano.webp
+  - name: Amanda Miotto
+    topic: Making the world just a little bit better
+    photo: 2026/amanda_miotto.webp
+sponsors:
+  - name: Australian Research Data Commons
+    logo: 2026/ARDC_logo_RGB.webp
+  - name: CSIRO ON Innovation Program
+    logo: 2026/CSIRO-ONInnovationProgram.webp
+  - name: Sage
+    logo: 2026/sage2023.webp
+  - name: Springer Nature
+    logo: 2026/springer-nature.svg
+  - name: Tricky Goose Training
+    logo: 2026/tricky_goose.webp

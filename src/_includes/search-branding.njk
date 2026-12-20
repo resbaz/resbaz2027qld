@@ -1,6 +1,6 @@
 {# Set siteRoot only for a dedicated HTTPS hostname, e.g. "https://qld.example.org/".
    Leave it empty when this site is served from a GitHub Pages project path. #}
-{% set siteRoot = "" %}
+{% set siteRoot = "https://resbazqld.org/" %}
 <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/favicon.png' | url }}">
 {% if siteRoot and root == '/' %}
 <meta property="og:site_name" content="{{ c.fullName }}">

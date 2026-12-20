@@ -1,7 +1,7 @@
 # Edit here. Local changes trigger a rebuild, including changes to this file.
 name: ResBaz QLD
 fullName: Research Bazaar Queensland
-tagline: Queensland’s hands-on conference for digital research skills.
+tagline: Testing Queensland’s hands-on conference for digital research skills.
 start: "2027-06-22"
 end: "2027-06-24"   # Inclusive. Schedule times are local to Brisbane.
 email: resbaz@qcif.edu.au
